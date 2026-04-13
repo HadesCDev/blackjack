@@ -1,9 +1,21 @@
 [gd_scene format=3 uid="uid://8qyomrj6o5xm"]
 
-[ext_resource type="Script" uid="uid://ca2d3emlaeled" path="res://scenes/turn_table.gd" id="1_nl8w3"]
+[ext_resource type="PackedScene" uid="uid://7fud8xswbxks" path="res://assets/models/chips_fixed/blue_white.tscn" id="1_hj162"]
+[ext_resource type="PackedScene" uid="uid://065pafor7ilj" path="res://assets/models/chips_fixed/black_white.tscn" id="2_xn6kt"]
+[ext_resource type="PackedScene" uid="uid://h5vndlpcy6mc" path="res://assets/models/chips_fixed/white_blue.tscn" id="3_isoef"]
+[ext_resource type="PackedScene" uid="uid://bfnbe0tec5mp1" path="res://assets/models/chips_fixed/green_white.tscn" id="4_qgo02"]
+[ext_resource type="PackedScene" uid="uid://dnrcqd1wi1eg7" path="res://assets/models/chips_fixed/red_white.tscn" id="5_vovv2"]
+
+[sub_resource type="Sky" id="Sky_hj162"]
+
+[sub_resource type="Environment" id="Environment_xn6kt"]
+background_mode = 1
+sky = SubResource("Sky_hj162")
+tonemap_mode = 2
+glow_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3rkf3"]
-albedo_color = Color(0.2509804, 0.63529414, 0.20784314, 1)
+albedo_color = Color(0.16024289, 0.4121564, 0.12930301, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_247la"]
 material = SubResource("StandardMaterial3D_3rkf3")
@@ -37,20 +49,61 @@ cache/0/68/0/scale = 1.0
 
 [node name="MainMenu" type="Node3D" unique_id=1104988691]
 
-[node name="Fondo" type="Node3D" parent="." unique_id=574011873]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2066558858]
+environment = SubResource("Environment_xn6kt")
 
-[node name="Mesa" type="MeshInstance3D" parent="Fondo" unique_id=1975450969]
+[node name="background" type="Node3D" parent="." unique_id=574011873]
+
+[node name="Mesa" type="MeshInstance3D" parent="background" unique_id=1975450969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007595539, 0, 0.007464409)
 mesh = SubResource("BoxMesh_247la")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Fondo" unique_id=1525102782]
-transform = Transform3D(1, 0, 0, 0, 0.0007331036, 0.99999976, 0, -0.99999976, 0.0007331036, 0, 3.551855, 0)
+[node name="SpotLight3D" type="SpotLight3D" parent="background" unique_id=1525102782]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6659956, 0)
 spot_range = 5.950918
+spot_attenuation = -0.5
 
-[node name="Fichas" type="Node3D" parent="Fondo" unique_id=1502186563]
-script = ExtResource("1_nl8w3")
+[node name="chips" type="Node3D" parent="background" unique_id=586966444]
+
+[node name="chip_blue_white" parent="background/chips" unique_id=1544755765 instance=ExtResource("1_hj162")]
+transform = Transform3D(0.4178527, 0.274589, 1.2002666e-08, 0, -2.1855694e-08, 0.5, 0.274589, -0.4178527, -1.8264922e-08, -0.4543386, 0.5071677, 1.1859425)
+
+[node name="chip_black_white" parent="background/chips" unique_id=1540652638 instance=ExtResource("2_xn6kt")]
+transform = Transform3D(-0.22331147, 0.44736114, 1.9554777e-08, 0, -2.1855694e-08, 0.5, 0.44736114, 0.22331147, 9.761254e-09, -1.3732492, 0.5984316, 0.3254179)
+
+[node name="chip_white_blue" parent="background/chips" unique_id=1717161855 instance=ExtResource("3_isoef")]
+transform = Transform3D(0.4952992, -0.06840112, -2.9899079e-09, 0, -2.1855694e-08, 0.5, -0.06840112, -0.4952992, -2.1650216e-08, 1.0026076, 0.5482804, 0.26921487)
+
+[node name="chip_black_white2" parent="background/chips" unique_id=1079171617 instance=ExtResource("2_xn6kt")]
+transform = Transform3D(-0.22331147, 0.44736114, 1.9554777e-08, 0, -2.1855694e-08, 0.5, 0.44736114, 0.22331147, 9.761254e-09, -1.6817088, 0.68120056, 0.3487026)
+
+[node name="chip_white_blue2" parent="background/chips" unique_id=331150646 instance=ExtResource("3_isoef")]
+transform = Transform3D(0.4952992, -0.06840112, -2.9899079e-09, 0, -2.1855694e-08, 0.5, -0.06840112, -0.4952992, -2.1650216e-08, 1.0026076, 0.63738066, 0.26921487)
+
+[node name="chip_white_blue3" parent="background/chips" unique_id=1878189868 instance=ExtResource("3_isoef")]
+transform = Transform3D(0.4952992, -0.06840112, -2.9899079e-09, 0, -2.1855694e-08, 0.5, -0.06840112, -0.4952992, -2.1650216e-08, 1.0026076, 0.73148394, 0.26921487)
+
+[node name="chip_green_white" parent="background/chips" unique_id=59765578 instance=ExtResource("4_qgo02")]
+transform = Transform3D(-0.00068160077, 0.49999952, 2.1855673e-08, 0, -2.1855694e-08, 0.5, 0.49999952, 0.00068160077, 2.9793716e-11, -0.18387419, 0.53985965, -0.0055425465)
+
+[node name="chip_red_white" parent="background/chips" unique_id=311252112 instance=ExtResource("5_vovv2")]
+transform = Transform3D(0.39397123, -0.30787444, -1.3457619e-08, 0, -2.1855694e-08, 0.5, -0.30787444, -0.39397123, -1.722103e-08, -0.6131468, 0.5399988, -1.3904845)
+
+[node name="chip_red_white2" parent="background/chips" unique_id=2090319761 instance=ExtResource("5_vovv2")]
+transform = Transform3D(0.39397123, -0.30787444, -1.3457619e-08, 0, -2.1855694e-08, 0.5, -0.30787444, -0.39397123, -1.722103e-08, -0.6131468, 0.6298898, -1.3904845)
+
+[node name="chip_red_white3" parent="background/chips" unique_id=486522430 instance=ExtResource("5_vovv2")]
+transform = Transform3D(0.39397123, -0.30787444, -1.3457619e-08, 0, -2.1855694e-08, 0.5, -0.30787444, -0.39397123, -1.722103e-08, -0.6131468, 0.7112196, -1.3904845)
+
+[node name="chip_red_white4" parent="background/chips" unique_id=1609396687 instance=ExtResource("5_vovv2")]
+transform = Transform3D(0.39397123, -0.30787444, -1.3457619e-08, 0, -2.1855694e-08, 0.5, -0.30787444, -0.39397123, -1.722103e-08, -0.6131468, 0.7968301, -1.3904845)
+
+[node name="chip_red_white5" parent="background/chips" unique_id=1975471077 instance=ExtResource("5_vovv2")]
+transform = Transform3D(0.34955195, -0.27316234, 0.23064202, -0.18173265, 0.14201756, 0.44362625, -0.30787444, -0.39397123, -2.1043972e-08, -0.047412395, 0.86533886, -1.3904845)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=279575106]
-transform = Transform3D(1, 0, 0, 0, 0.6112646, 0.7914263, 0, -0.7914263, 0.6112646, 0, 2.4623866, 1.6549695)
+transform = Transform3D(1, 0, 0, 0, 0.96858317, 0.2486899, 0, -0.2486899, 0.96858317, -0.02574116, 1.8742585, 2.581142)
+fov = 84.37499
 
 [node name="Control" type="Control" parent="Camera3D" unique_id=583270666]
 layout_mode = 3
