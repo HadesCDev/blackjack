@@ -1,3 +1,250 @@
 [gd_scene format=3 uid="uid://bpkfdrexs36rp"]
 
+[ext_resource type="Script" uid="uid://w2kjsuxh6f6p" path="res://scripts/game/game_manager.gd" id="1_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://w5c7757bnt18" path="res://scenes/game/objects/chips.tscn" id="1_sul5r"]
+[ext_resource type="PackedScene" uid="uid://drfpbqe7xrl82" path="res://scenes/game/objects/card_stack.tscn" id="2_7h61r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifgtf"]
+albedo_color = Color(0.09299702, 0.21674174, 2.4065375e-08, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sul5r"]
+material = SubResource("StandardMaterial3D_ifgtf")
+size = Vector3(1000, 1, 1000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7h61r"]
+albedo_color = Color(0.09386829, 0.42113122, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0sr1o"]
+material = SubResource("StandardMaterial3D_7h61r")
+top_radius = 29.57
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kelw5"]
+albedo_color = Color(0.55842024, 0.31327793, 0.07751309, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lfrn8"]
+material = SubResource("StandardMaterial3D_kelw5")
+top_radius = 33.153
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5i0tg"]
+albedo_color = Color(1, 0.827451, 0, 1)
+metallic = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bdhmt"]
+material = SubResource("StandardMaterial3D_5i0tg")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sul5r"]
+albedo_color = Color(1, 1, 1, 0.99607843)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7h61r"]
+material = SubResource("StandardMaterial3D_sul5r")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0sr1o"]
+albedo_color = Color(0.101960786, 0.45490196, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_kelw5"]
+material = SubResource("StandardMaterial3D_0sr1o")
+
 [node name="Game" type="Node3D" unique_id=260097739]
+script = ExtResource("1_0sr1o")
+
+[node name="Stage" type="Node3D" parent="." unique_id=769294355]
+
+[node name="background" type="Node3D" parent="Stage" unique_id=950402712]
+transform = Transform3D(0.6563746, 0, 0, 0, 1, 0, 0, 0, 0.595266, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Stage/background" unique_id=183258848]
+mesh = SubResource("BoxMesh_sul5r")
+
+[node name="table" type="Node3D" parent="Stage" unique_id=1486088070]
+transform = Transform3D(0.6563746, 0, 0, 0, 1, 0, 0, 0, 0.595266, 0, 0, 0)
+
+[node name="greeen" type="MeshInstance3D" parent="Stage/table" unique_id=740172098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0530925, 0)
+mesh = SubResource("CylinderMesh_0sr1o")
+
+[node name="brown" type="MeshInstance3D" parent="Stage/table" unique_id=799379470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9183397, 0)
+mesh = SubResource("CylinderMesh_lfrn8")
+
+[node name="host" type="MeshInstance3D" parent="Stage/table" unique_id=182391658]
+transform = Transform3D(8.840746, 0, 0, 0, 1, 0, 0, 0, 4.1286054, 0.45323732, 2.475883, -12.126231)
+mesh = SubResource("PlaneMesh_bdhmt")
+
+[node name="Label3D" type="Label3D" parent="Stage/table" unique_id=1944858158]
+transform = Transform3D(1, 0, 0, 0, 0.00078542624, 0.9999997, 0, -0.99999976, 0.0007854263, 0, 2.2931223, -4.704763)
+pixel_size = 0.12
+text = "BLACKJACK"
+
+[node name="card_white" type="MeshInstance3D" parent="Stage/table" unique_id=1546188301]
+transform = Transform3D(2.1468184, 0, -0.08335734, 0, 1, 0, 0.046543997, 0, 3.8448396, -8.099375, 2.0841918, 17.945795)
+mesh = SubResource("PlaneMesh_7h61r")
+
+[node name="card_green" type="MeshInstance3D" parent="Stage/table" unique_id=818068287]
+transform = Transform3D(1.8057121, 0, -0.05255955, 0, 1, 0, 0.027200118, 0, 3.489249, -8.065712, 2.1026871, 17.93501)
+mesh = SubResource("PlaneMesh_kelw5")
+
+[node name="card_white2" type="MeshInstance3D" parent="Stage/table" unique_id=358715516]
+transform = Transform3D(2.145109, 0, -0.17458835, 0, 1, 0, 0.09748391, 0, 3.841779, 6.3291645, 2.0841918, 18.503334)
+mesh = SubResource("PlaneMesh_7h61r")
+
+[node name="card_green2" type="MeshInstance3D" parent="Stage/table" unique_id=1034339641]
+transform = Transform3D(1.8045576, 0, -0.1353594, 0, 0.99999994, 0, 0.07004965, 0, 3.4870188, 6.36305, 2.1026871, 18.493433)
+mesh = SubResource("PlaneMesh_kelw5")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1167679164]
+transform = Transform3D(0.99998736, 0.004913665, 0.0010810673, -0.0039938437, 0.64458966, 0.7645184, 0.003059742, -0.764513, 0.6446011, -0.6933943, 13.192527, 18.389635)
+
+[node name="game_ui" type="Control" parent="Camera3D" unique_id=512308039]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="game_options" type="VBoxContainer" parent="Camera3D/game_ui" unique_id=1713408514]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 958.0
+offset_top = 445.0
+offset_right = 1075.0
+offset_bottom = 573.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="hit_button" type="Button" parent="Camera3D/game_ui/game_options" unique_id=18568928]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "HIT"
+alignment = 2
+
+[node name="stand_button" type="Button" parent="Camera3D/game_ui/game_options" unique_id=344002891]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "STAND"
+alignment = 0
+
+[node name="chip_options" type="VBoxContainer" parent="Camera3D/game_ui" unique_id=178315517]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = 445.0
+offset_right = 112.0
+offset_bottom = 573.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="done_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=417966966]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "DONE"
+alignment = 2
+
+[node name="1_chip_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=164692027]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "1$"
+alignment = 2
+
+[node name="5_chip_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=1692521665]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "5$"
+alignment = 2
+
+[node name="25_chip_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=1648328311]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "25$"
+alignment = 2
+
+[node name="100_chip_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=1622960480]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "100$"
+alignment = 2
+
+[node name="500_chip_button" type="Button" parent="Camera3D/game_ui/chip_options" unique_id=1991401166]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "500$"
+alignment = 2
+
+[node name="game_state_label" type="Label" parent="Camera3D/game_ui" unique_id=392320195]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 474.0
+offset_top = 2.0
+offset_right = 685.0
+offset_bottom = 51.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 35
+text = "GAME STATE"
+
+[node name="money_label" type="Label" parent="Camera3D/game_ui" unique_id=1487765700]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 410.0
+offset_top = 581.0
+offset_right = 758.0
+offset_bottom = 630.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 35
+text = "MONEY: -"
+horizontal_alignment = 1
+
+[node name="bet_label" type="Label" parent="Camera3D/game_ui" unique_id=1886798444]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 412.0
+offset_top = 533.0
+offset_right = 760.0
+offset_bottom = 582.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 35
+text = "BET:"
+horizontal_alignment = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=325296828]
+transform = Transform3D(1, 0, 0, 0, -0.19175117, 0.9814436, 0, -0.9814436, -0.19175117, 0, 32.32339, 0)
+
+[node name="Chips" parent="." unique_id=1196690807 instance=ExtResource("1_sul5r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3091474, 2.0615513, 6.284913)
+
+[node name="player_card_stack" parent="." unique_id=1904210194 instance=ExtResource("2_7h61r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.044853, 2.2189908, 10.774545)
+is_dealer = false
+
+[node name="dealer_card_stack" parent="." unique_id=1635513284 instance=ExtResource("2_7h61r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.112820625, 2.2189908, -2.3220582)
+
+[connection signal="pressed" from="Camera3D/game_ui/game_options/hit_button" to="." method="_on_hit_button_pressed"]
+[connection signal="pressed" from="Camera3D/game_ui/game_options/stand_button" to="." method="_on_stand_button_pressed"]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/done_button" to="." method="_on_done_button_pressed"]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/1_chip_button" to="." method="_on__chip_button_pressed" binds= [0]]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/5_chip_button" to="." method="_on__chip_button_pressed" binds= [1]]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/25_chip_button" to="." method="_on__chip_button_pressed" binds= [2]]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/100_chip_button" to="." method="_on__chip_button_pressed" binds= [3]]
+[connection signal="pressed" from="Camera3D/game_ui/chip_options/500_chip_button" to="." method="_on__chip_button_pressed" binds= [4]]

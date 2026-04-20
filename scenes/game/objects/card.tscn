@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://peryios0ek4f"]
+
+[ext_resource type="Script" uid="uid://dawc6grag4ixx" path="res://scripts/game/objects/card.gd" id="1_q07qs"]
+[ext_resource type="Texture2D" uid="uid://jvfii4kckxpt" path="res://assets/textures/cards/card_clubs_02.png" id="2_8oy47"]
+[ext_resource type="Texture2D" uid="uid://druuhvlumbxly" path="res://assets/textures/cards/card_back.png" id="3_vnenh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtu7l"]
+transparency = 1
+albedo_texture = ExtResource("2_8oy47")
+
+[sub_resource type="QuadMesh" id="QuadMesh_d3lin"]
+material = SubResource("StandardMaterial3D_jtu7l")
+size = Vector2(1, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md47f"]
+transparency = 1
+albedo_texture = ExtResource("3_vnenh")
+
+[sub_resource type="QuadMesh" id="QuadMesh_r8fdq"]
+material = SubResource("StandardMaterial3D_md47f")
+size = Vector2(1, 1.4)
+
+[node name="card" type="Node3D" unique_id=921970035]
+script = ExtResource("1_q07qs")
+
+[node name="front" type="MeshInstance3D" parent="." unique_id=815821764]
+transform = Transform3D(4.028791, 0, 0, 0, 0.042116158, 0.9714534, 0, -3.4718678, 0.011784402, 0, 0.026029468, 0)
+mesh = SubResource("QuadMesh_d3lin")
+
+[node name="back" type="MeshInstance3D" parent="." unique_id=1978538317]
+transform = Transform3D(4.0281944, 0.00010433614, -0.0020650246, -0.008644065, -0.05005573, -0.96192133, -0.000245678, 3.4719086, -0.0138683, 0, 0.008227527, 0)
+mesh = SubResource("QuadMesh_r8fdq")

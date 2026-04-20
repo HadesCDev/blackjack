@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://w5c7757bnt18"]
+
+[ext_resource type="Script" uid="uid://mpd7vajdiwdr" path="res://scripts/game/objects/chips.gd" id="1_p3v01"]
+
+[node name="Chips" type="Node3D" unique_id=1196690807]
+script = ExtResource("1_p3v01")
