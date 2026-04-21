@@ -33,3 +33,9 @@ func add_chip(id):
 	chip.transform.origin.y = current_y_offset
 	current_y_offset += offset_step
 	add_child(chip)
+
+func reset():
+	current_y_offset = 0.1
+	stack_value = 0
+	for chip in get_children():
+		chip.queue_free()

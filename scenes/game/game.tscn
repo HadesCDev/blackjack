@@ -227,6 +227,23 @@ theme_override_font_sizes/font_size = 35
 text = "BET:"
 horizontal_alignment = 1
 
+[node name="new_game_button" type="Button" parent="Camera3D/game_ui" unique_id=1125332055]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 527.0
+offset_top = 243.0
+offset_right = 644.0
+offset_bottom = 297.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 33
+text = "NEW GAME"
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=325296828]
 transform = Transform3D(1, 0, 0, 0, -0.19175117, 0.9814436, 0, -0.9814436, -0.19175117, 0, 32.32339, 0)
 
@@ -248,3 +265,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.112820625, 2.2189908, -2.3
 [connection signal="pressed" from="Camera3D/game_ui/chip_options/25_chip_button" to="." method="_on__chip_button_pressed" binds= [2]]
 [connection signal="pressed" from="Camera3D/game_ui/chip_options/100_chip_button" to="." method="_on__chip_button_pressed" binds= [3]]
 [connection signal="pressed" from="Camera3D/game_ui/chip_options/500_chip_button" to="." method="_on__chip_button_pressed" binds= [4]]
+[connection signal="pressed" from="Camera3D/game_ui/new_game_button" to="." method="_on_new_game_button_pressed"]

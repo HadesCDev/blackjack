@@ -10,6 +10,7 @@ var amount_of_cards = 0
 var value = 0
 var ace_value = 0
 var has_ace_value = false
+var has_blackjack = false
 
 var dealer_card_shown = false;
 
@@ -47,26 +48,54 @@ func show_dealer_card():
 
 func calculate_value():
 	var total_value = 0
+	var ace_count = 0
+
 	for card in $cards.get_children():
-		var card_value = card.id
-		while card_value > 13:
-			card_value -= 13
-		
-		if card_value >= 10:
+		var card_value = card.id % 13
+
+		if card_value == 0:
+			total_value += 1
+			ace_count += 1
+		elif card_value >= 10:
 			total_value += 10
 		else:
-			total_value += card_value+1
-		
-		if card_value == 0:
-			has_ace_value = true
-			
-	if has_ace_value && total_value+10 < 21:
-		has_ace_value = false
+			total_value += card_value + 1
+
+	var final_value = total_value
 	
+	while ace_count > 0 and final_value + 10 <= 21:
+		final_value += 10
+		ace_count -= 1
+
 	value = total_value
-	ace_value = total_value+10
-	
-	if !ace_value:
-		print(total_value)
+	ace_value = final_value
+	has_ace_value = final_value != total_value
+
+	has_blackjack = false
+	if amount_of_cards == 2 and final_value == 21:
+		has_blackjack = true
+
+	if !is_dealer:
+		if has_ace_value:
+			print("PLAYER: " + str(value) + "/" + str(ace_value))
+		else:
+			print("PLAYER: " + str(value))
 	else:
-		print(str(total_value) + "/" + str(total_value+10))
+		# Dealer solo cuando revela
+		if dealer_card_shown:
+			if has_ace_value:
+				print("DEALER: " + str(value) + "/" + str(ace_value))
+			else:
+				print("DEALER: " + str(value))
+
+
+func reset():
+	current_x_offset = 0
+	amount_of_cards = 0
+	value = 0
+	ace_value = 0
+	has_ace_value = false
+	dealer_card_shown = false
+	has_blackjack = false
+	for card in $cards.get_children():
+		card.queue_free()
